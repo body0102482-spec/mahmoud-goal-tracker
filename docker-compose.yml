@@ -9,14 +9,3 @@ services:
       - tracker-data:/data
 volumes:
   tracker-data:
-
-
-
-
-
-
-
-
-
-
-
