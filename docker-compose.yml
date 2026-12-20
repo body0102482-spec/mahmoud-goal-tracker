@@ -7,7 +7,16 @@ services:
       - DATA_DIR=/data
     volumes:
       - tracker-data:/data
-    ports:
-      - "3000:3000"
 volumes:
   tracker-data:
+
+
+
+
+
+
+
+
+
+
+
