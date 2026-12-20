@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أهداف محمود | Goal Tracker</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#17203a;--muted:#68708a;--accent:#7c3aed;--accent2:#0d9488;--border:#e3e6f0;--danger:#dc2626}
+body.dark{--bg:#0e1220;--card:#171d31;--text:#eef1ff;--muted:#9aa3c0;--border:#28304d}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text)}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--border)}
+h1{font-size:20px;margin:0}main{max-width:1000px;margin:auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin:12px 0}
+button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:600}
+button.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+button.small{padding:5px 10px;font-size:13px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);margin:5px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.grow{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.stat{text-align:center}.stat b{font-size:26px;display:block}
+.bar{height:12px;background:var(--border);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.muted{color:var(--muted);font-size:14px}.quote{font-size:18px;text-align:center;line-height:1.7}
+nav{display:flex;gap:6px;overflow:auto;padding:8px 0}nav button{white-space:nowrap}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.gallery img,.gallery video{width:100%;height:130px;object-fit:cover;border-radius:12px}
+.heat{display:grid;grid-template-columns:repeat(26,1fr);gap:3px}.heat i{aspect-ratio:1;border-radius:3px;background:var(--border)}
+.badge{display:inline-block;background:var(--accent2);color:#fff;border-radius:99px;padding:3px 10px;margin:2px;font-size:13px}
+.alert{border-inline-start:4px solid #f59e0b}
+#auth{max-width:420px;margin:8vh auto}
+.timer{font-size:56px;text-align:center;font-weight:800}
+.hidden{display:none}
+</style></head><body>
+<header><h1>🎯 <span data-i="title"></span></h1><div class="row">
+<button class="ghost small" onclick="toggleLang()" id="langBtn">EN</button>
+<button class="ghost small" onclick="toggleTheme()">🌓</button>
+<button class="ghost small hidden" id="logoutBtn" onclick="logout()" data-i="logout"></button></div></header>
+<main>
+<section id="auth" class="card">
+<h2 data-i="welcome"></h2><p class="muted" data-i="authHint"></p>
+<input id="name" data-ph="name"><input id="email" type="email" data-ph="email"><input id="password" type="password" data-ph="password">
+<div class="row"><button class="grow" onclick="auth('login')" data-i="login"></button><button class="grow ghost" onclick="auth('register')" data-i="register"></button></div>
+<p id="authErr" style="color:var(--danger)"></p></section>
+
+<section id="app" class="hidden">
+<div class="card quote" id="quote"></div>
+<div class="grid" id="stats"></div>
+<div id="alerts"></div><div id="msgs"></div>
+<nav id="tabs"></nav>
+<div id="view"></div>
+</section></main>
+<script>
+const I={
+ar:{title:"أهداف محمود",logout:"خروج",welcome:"أهلًا بيك 👋",authHint:"اعمل حساب أو سجل دخول، بياناتك هتظهر على أي جهاز.",name:"الاسم",email:"الإيميل",password:"كلمة السر (8+)",login:"تسجيل دخول",register:"حساب جديد",
+streak:"يوم streak",points:"نقطة",level:"مستوى",proofs:"إثبات",dash:"الرئيسية",weekly:"معرض الأسبوع",statsTab:"إحصائيات",focus:"تركيز",more:"المزيد",
+addTrack:"مسار جديد",trackName:"اسم المسار",addGoal:"هدف جديد",goalTitle:"عنوان الهدف",target:"المستهدف الرقمي",unit:"الوحدة",deadline:"الموعد النهائي",
+addProof:"تسجيل تقدم بإثبات",amount:"الزيادة الرقمية",note:"وصف (اختياري)",proofReq:"لازم ترفع صورة أو فيديو أو PDF عشان النسبة تزيد",
+subgoals:"خطوات فرعية",addSub:"خطوة جديدة",startPhoto:"صورة البداية (قبل)",beforeAfter:"قبل / بعد",latest:"آخر إثبات",
+challenge:"تحدي الأسبوع",addChallenge:"تحدي جديد",claim:"استلم النقاط",review:"المراجعة الأسبوعية",heatmap:"تقويم الإنجاز",
+idle:"مسار واقف من",days:"يوم",smallStep:"خطوة صغيرة للرجوع: ارفع إثبات واحد بس النهاردة.",
+focusStart:"ابدأ التركيز",focusStop:"إنهاء وتسجيل كإثبات",minutes:"الدقائق",chooseGoal:"اختار الهدف",
+message:"رسالة لنفسك",msgText:"اكتب رسالة تظهرلك بعد...",week:"بعد أسبوع",month:"بعد شهر",send:"احفظ الرسالة",
+rewards:"مكافآت",addReward:"مكافأة جديدة",rewardTitle:"المكافأة",rewardPoints:"تكلفتها بالنقاط",
+empty:"لسه فاضي — ضيف أول مسار وهدف بنفسك.",dup:"الملف ده اترفع قبل كده! ترفعه تاني؟",done:"تم ✓",del:"حذف",
+weekProofs:"إثباتات الأسبوع ده",best:"أكتر مسار تقدم",worst:"أقل مسار",badges:"شارات",noProofs:"مفيش إثباتات الأسبوع ده لسه."},
+en:{title:"Mahmoud's Goals",logout:"Logout",welcome:"Welcome 👋",authHint:"Create an account or log in; your data syncs on any device.",name:"Name",email:"Email",password:"Password (8+)",login:"Log in",register:"Create account",
+streak:"day streak",points:"points",level:"level",proofs:"proofs",dash:"Dashboard",weekly:"Weekly gallery",statsTab:"Stats",focus:"Focus",more:"More",
+addTrack:"New track",trackName:"Track name",addGoal:"New goal",goalTitle:"Goal title",target:"Numeric target",unit:"Unit",deadline:"Deadline",
+addProof:"Log progress with proof",amount:"Numeric increase",note:"Description (optional)",proofReq:"Upload a photo, video or PDF — progress only increases with proof",
+subgoals:"Sub-steps",addSub:"New step",startPhoto:"Start photo (before)",beforeAfter:"Before / After",latest:"Latest proof",
+challenge:"Weekly challenge",addChallenge:"New challenge",claim:"Claim points",review:"Weekly review",heatmap:"Achievement calendar",
+idle:"Track idle for",days:"days",smallStep:"Small comeback step: upload just one proof today.",
+focusStart:"Start focus",focusStop:"Finish & log as proof",minutes:"Minutes",chooseGoal:"Choose goal",
+message:"Message to yourself",msgText:"Write a message to appear after...",week:"1 week",month:"1 month",send:"Save message",
+rewards:"Rewards",addReward:"New reward",rewardTitle:"Reward",rewardPoints:"Cost in points",
+empty:"Empty — add your first track and goal.",dup:"This exact file was uploaded before! Upload again?",done:"Done ✓",del:"Delete",
+weekProofs:"This week's proofs",best:"Most active track",worst:"Least active",badges:"Badges",noProofs:"No proofs this week yet."}};
+let lang=localStorage.lang||"ar", tab="dash", D=null, timerInt=null, timerEnd=0;
+const t=k=>I[lang][k]||k;
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=t(e.dataset.ph));
+document.getElementById("langBtn").textContent=lang==="ar"?"EN":"عربي";}
+function toggleLang(){lang=lang==="ar"?"en":"ar";localStorage.lang=lang;applyLang();render();}
+function toggleTheme(){document.body.classList.toggle("dark");localStorage.theme=document.body.classList.contains("dark")?"dark":"light";}
+if(localStorage.theme==="dark")document.body.classList.add("dark");
+async function api(p,m="GET",b){const r=await fetch(p,{method:m,headers:b?{"content-type":"application/json"}:{},body:b?JSON.stringify(b):undefined});
+const j=await r.json().catch(()=>({}));if(!r.ok)throw j;return j;}
+async function auth(kind){try{await api("/api/"+kind,"POST",{name:name.value,email:email.value,password:password.value});load();}
+catch(e){authErr.textContent=e.error||"error";}}
+async function logout(){await api("/api/logout","POST");location.reload();}
+async function load(){try{D=await api("/api/data");}catch(e){return;}
+authEl(false);renderQuote();render();}
+function authEl(show){document.getElementById("auth").classList.toggle("hidden",!show);
+document.getElementById("app").classList.toggle("hidden",show);
+document.getElementById("logoutBtn").classList.toggle("hidden",show);}
+async function renderQuote(){const q=await api("/api/quote");
+document.getElementById("quote").innerHTML="💬 "+(lang==="ar"?q.ar:q.en)+"<div class='muted'>"+(lang==="ar"?q.en:q.ar)+"</div>";}
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function render(){if(!D)return;const s=D.stats;
+document.getElementById("stats").innerHTML=
+`<div class="card stat"><b>🔥 ${s.streak}</b>${t("streak")}</div>
+<div class="card stat"><b>⭐ ${s.points}</b>${t("points")}</div>
+<div class="card stat"><b>🏆 ${s.level}</b>${t("level")}</div>
+<div class="card stat"><b>📎 ${s.totalProofs}</b>${t("proofs")}</div>`;
+document.getElementById("alerts").innerHTML=D.idle.map(x=>
+`<div class="card alert">⚠️ ${t("idle")} <b>${esc(x.name)}</b>: ${x.daysIdle>900?"—":x.daysIdle} ${t("days")}. ${t("smallStep")}</div>`).join("");
+document.getElementById("msgs").innerHTML=D.messages.map(m=>`<div class="card">💌 ${esc(m.text)}</div>`).join("");
+const tabs=[["dash","dash"],["weekly","weekly"],["stats","statsTab"],["focus","focus"],["more","more"]];
+document.getElementById("tabs").innerHTML=tabs.map(x=>`<button class="${tab===x[0]?"":"ghost"}" onclick="tab='${x[0]}';render()">${t(x[1])}</button>`).join("");
+({dash:vDash,weekly:vWeekly,stats:vStats,focus:vFocus,more:vMore})[tab]();}
+function goalCard(g){const pct=Math.min(100,Math.round(g.current/g.target*100));
+const subs=D.subgoals.filter(s=>s.goal_id===g.id);
+const latest=D.proofs.find(p=>p.goal_id===g.id&&p.kind!=="start"&&p.mime&&p.mime.startsWith("image"));
+return `<div class="card"><div class="row"><b class="grow">${esc(g.title)}</b><span>${g.current} / ${g.target} ${esc(g.unit||"")} • ${pct}%</span></div>
+<div class="bar"><i style="width:${pct}%"></i></div>
+${g.deadline?`<div class="muted">⏰ ${g.deadline}</div>`:""}
+<div class="row"><input type="number" step="any" id="amt-${g.id}" placeholder="${t("amount")}" class="grow">
+<input id="note-${g.id}" placeholder="${t("note")}" class="grow"></div>
+<input type="file" id="file-${g.id}" accept="image/*,video/*,application/pdf">
+<div class="muted">${t("proofReq")}</div>
+<button onclick="uploadProof(${g.id})">📎 ${t("addProof")}</button>
+<details><summary>${t("subgoals")} (${subs.filter(s=>s.done).length}/${subs.length})</summary>
+${subs.map(s=>`<div>${s.done?"✅":"⬜"} ${esc(s.title)}</div>`).join("")}
+<div class="row"><input id="sub-${g.id}" placeholder="${t("addSub")}" class="grow"><button class="small" onclick="addSub(${g.id})">+</button></div></details>
+<details><summary>${t("beforeAfter")}</summary>
+<div class="gallery">${g.start_proof?`<div><img src="/api/proofs/${g.start_proof}/file"><div class="muted">${t("startPhoto")}</div></div>`:""}
+${latest?`<div><img src="/api/proofs/${latest.id}/file"><div class="muted">${t("latest")}</div></div>`:""}</div>
+<input type="file" id="start-${g.id}" accept="image/*"><button class="small ghost" onclick="uploadStart(${g.id})">${t("startPhoto")}</button></details>
+<button class="small ghost" onclick="del('goals',${g.id})">${t("del")}</button></div>`;}
+function vDash(){let h="";
+if(!D.tracks.length)h+=`<div class="card">${t("empty")}</div>`;
+D.tracks.forEach(tr=>{h+=`<h3>${esc(tr.icon||"🎯")} ${esc(tr.name)} <button class="small ghost" onclick="del('tracks',${tr.id})">${t("del")}</button></h3>`;
+h+=D.goals.filter(g=>g.track_id===tr.id).map(goalCard).join("");
+h+=`<div class="card"><b>${t("addGoal")}</b><input id="gt-${tr.id}" placeholder="${t("goalTitle")}">
+<div class="row"><input type="number" id="gn-${tr.id}" placeholder="${t("target")}" class="grow">
+<input id="gu-${tr.id}" placeholder="${t("unit")}" class="grow"><input type="date" id="gd-${tr.id}" class="grow"></div>
+<button onclick="addGoal(${tr.id})">+</button>
+<hr><b>${t("challenge")}</b><input id="ct-${tr.id}" placeholder="${t("challenge")}">
+<input type="number" id="cn-${tr.id}" placeholder="3"><button class="ghost" onclick="addChallenge(${tr.id})">+</button></div>`;});
+h+=`<div class="card"><b>${t("addTrack")}</b><div class="row"><input id="trackName" placeholder="${t("trackName")}" class="grow">
+<input type="color" id="trackColor" value="#7c3aed" style="width:60px"><button onclick="addTrack()">+</button></div></div>`;
+h+=D.challenges.map(c=>{const cnt=D.proofs.filter(p=>{const g=D.goals.find(g=>g.id===p.goal_id);
+return g&&g.track_id===c.track_id&&new Date(p.created).toISOString().slice(0,10)>=c.week_start&&p.kind!=="start";}).length;
+return `<div class="card">🏁 ${esc(c.title)} — ${cnt}/${c.target_count} • +${c.reward}⭐
+${cnt>=c.target_count&&!c.claimed?`<button class="small" onclick="claim('challenges',${c.id})">${t("claim")}</button>`:""} ${c.claimed?t("done"):""}</div>`;}).join("");
+view.innerHTML=h;}
+function proofMedia(p){if(p.mime&&p.mime.startsWith("image"))return `<img src="/api/proofs/${p.id}/file">`;
+if(p.mime&&p.mime.startsWith("video"))return `<video src="/api/proofs/${p.id}/file" controls></video>`;
+if(p.mime==="application/pdf")return `<a href="/api/proofs/${p.id}/file" target="_blank">📄 PDF</a>`;
+return `<div class="card">⏱️</div>`;}
+function vWeekly(){const ws=new Date();ws.setDate(ws.getDate()-((ws.getDay()+6)%7));const w=ws.toISOString().slice(0,10);
+const ps=D.proofs.filter(p=>new Date(p.created).toISOString().slice(0,10)>=w&&p.kind!=="start");
+let h=`<h3>${t("weekProofs")} (${ps.length})</h3>`;
+if(!ps.length)h+=`<div class="card">${t("noProofs")}</div>`;
+D.goals.forEach(g=>{const gp=ps.filter(p=>p.goal_id===g.id);if(!gp.length)return;
+h+=`<h4>${esc(g.title)}</h4><div class="gallery">${gp.map(p=>`<div>${proofMedia(p)}<div class="muted">${esc(p.note||"")} • +${p.amount} • ${new Date(p.created).toLocaleDateString()}</div></div>`).join("")}</div>`;});
+view.innerHTML=h;}
+function vStats(){const by=D.weekly.byTrack;const entries=Object.entries(by);
+const name=id=>(D.tracks.find(x=>x.id==id)||{}).name||"—";
+let cells="";const todayD=new Date();
+for(let i=181;i>=0;i--){const d=new Date(todayD);d.setDate(d.getDate()-i);const k=d.toISOString().slice(0,10);
+const n=D.stats.heat[k]||0;cells+=`<i title="${k}: ${n}" style="background:${n?"rgba(13,148,136,"+Math.min(1,.3+n*.25)+")":"var(--border)"}"></i>`;}
+view.innerHTML=`<div class="card"><h3>${t("review")}</h3>
+<p>${t("weekProofs")}: <b>${D.weekly.count}</b></p>
+${entries.length?`<p>${t("best")}: <b>${esc(name(entries.sort((a,b)=>b[1]-a[1])[0][0]))}</b> • ${t("worst")}: <b>${esc(name(entries[entries.length-1][0]))}</b></p>`:""}
+<p>${t("badges")}: ${D.stats.badges.map(b=>`<span class="badge">🔥 ${b}</span>`).join("")||"—"}</p></div>
+<div class="card"><h3>${t("heatmap")}</h3><div class="heat">${cells}</div></div>`;}
+function vFocus(){view.innerHTML=`<div class="card"><h3>⏱️ ${t("focus")}</h3>
+<select id="fGoal"><option value="">${t("chooseGoal")}</option>${D.goals.map(g=>`<option value="${g.id}">${esc(g.title)}</option>`).join("")}</select>
+<div class="row"><input type="number" id="fMin" value="25" placeholder="${t("minutes")}" class="grow">
+<input type="number" step="any" id="fAmt" placeholder="${t("amount")}" class="grow"></div>
+<div class="timer" id="timer">25:00</div>
+<div class="row"><button class="grow" onclick="startFocus()">${t("focusStart")}</button>
+<button class="grow ghost" onclick="finishFocus()">${t("focusStop")}</button></div></div>`;}
+function startFocus(){const mins=Number(document.getElementById("fMin").value)||25;timerEnd=Date.now()+mins*60000;
+clearInterval(timerInt);timerInt=setInterval(()=>{const left=Math.max(0,timerEnd-Date.now());
+const el=document.getElementById("timer");if(!el){clearInterval(timerInt);return;}
+el.textContent=String(Math.floor(left/60000)).padStart(2,"0")+":"+String(Math.floor(left%60000/1000)).padStart(2,"0");
+if(!left){clearInterval(timerInt);finishFocus();}},500);}
+async function finishFocus(){clearInterval(timerInt);const gid=document.getElementById("fGoal").value;
+if(!gid)return alert(t("chooseGoal"));
+const fd=new FormData();fd.append("goal_id",gid);fd.append("kind","focus");
+fd.append("amount",document.getElementById("fAmt").value||0);
+fd.append("note","Focus session "+(document.getElementById("fMin").value||25)+" min");
+await fetch("/api/proofs",{method:"POST",body:fd});load();}
+function vMore(){view.innerHTML=`<div class="card"><h3>💌 ${t("message")}</h3>
+<textarea id="msgText" placeholder="${t("msgText")}"></textarea>
+<select id="msgDays"><option value="7">${t("week")}</option><option value="30">${t("month")}</option></select>
+<button onclick="addMsg()">${t("send")}</button></div>
+<div class="card"><h3>🎁 ${t("rewards")} (⭐ ${D.stats.points})</h3>
+${D.rewards.map(r=>`<div class="row"><span class="grow">${esc(r.title)} — ${r.points}⭐</span>
+${r.claimed?t("done"):`<button class="small" onclick="claim('rewards',${r.id})">${t("claim")}</button>`}</div>`).join("")}
+<input id="rwT" placeholder="${t("rewardTitle")}"><input type="number" id="rwP" placeholder="${t("rewardPoints")}">
+<button onclick="addReward()">+ ${t("addReward")}</button></div>`;}
+async function addTrack(){await api("/api/tracks","POST",{name:trackName.value,color:trackColor.value});load();}
+async function addGoal(tr){await api("/api/goals","POST",{track_id:tr,title:document.getElementById("gt-"+tr).value,
+target:document.getElementById("gn-"+tr).value,unit:document.getElementById("gu-"+tr).value,deadline:document.getElementById("gd-"+tr).value});load();}
+async function addSub(g){await api("/api/subgoals","POST",{goal_id:g,title:document.getElementById("sub-"+g).value});load();}
+async function addChallenge(tr){await api("/api/challenges","POST",{track_id:tr,title:document.getElementById("ct-"+tr).value,target_count:document.getElementById("cn-"+tr).value});load();}
+async function addMsg(){await api("/api/messages","POST",{text:msgText.value,days:msgDays.value});alert(t("done"));}
+async function addReward(){await api("/api/rewards","POST",{title:rwT.value,points:rwP.value});load();}
+async function claim(kind,id){try{await api(`/api/${kind}/${id}/claim`,"POST");load();}catch(e){alert(e.error);}}
+async function del(kind,id){if(confirm(t("del")+"?")){await api(`/api/${kind}/${id}`,"DELETE");load();}}
+async function uploadProof(g,confirmDup){const f=document.getElementById("file-"+g).files[0];
+if(!f)return alert(t("proofReq"));
+const fd=new FormData();fd.append("goal_id",g);fd.append("file",f);
+fd.append("amount",document.getElementById("amt-"+g).value||0);
+fd.append("note",document.getElementById("note-"+g).value||"");
+if(confirmDup)fd.append("confirm","1");
+const r=await fetch("/api/proofs",{method:"POST",body:fd});const j=await r.json();
+if(r.status===409&&j.error==="duplicate_proof"){if(confirm(t("dup")))return uploadProof(g,true);return;}
+if(!r.ok)return alert(j.message||j.error);load();}
+async function uploadStart(g){const f=document.getElementById("start-"+g).files[0];if(!f)return;
+const fd=new FormData();fd.append("goal_id",g);fd.append("file",f);fd.append("kind","start");fd.append("amount",0);
+await fetch("/api/proofs",{method:"POST",body:fd});load();}
+applyLang();load();
+</script></body></html>
