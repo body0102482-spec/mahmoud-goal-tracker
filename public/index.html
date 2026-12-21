@@ -1,168 +1,217 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>أهداف محمود | Goal Tracker</title>
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--text:#17203a;--muted:#68708a;--accent:#7c3aed;--accent2:#0d9488;--border:#e3e6f0;--danger:#dc2626}
-body.dark{--bg:#0e1220;--card:#171d31;--text:#eef1ff;--muted:#9aa3c0;--border:#28304d}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text)}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--border)}
-h1{font-size:20px;margin:0}main{max-width:1000px;margin:auto;padding:16px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin:12px 0}
-button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:600}
+:root{--bg:#f5f6fa;--card:#fff;--text:#141a2e;--muted:#6b7288;--accent:#7c3aed;--accent2:#0d9488;--border:#e6e8f0;--danger:#dc2626;--soft:#f0ebfd;--shadow:0 2px 14px rgba(20,26,46,.06)}
+body.dark{--bg:#0d1120;--card:#161c30;--text:#eef1ff;--muted:#98a1bd;--border:#262f4d;--soft:#221a3d;--shadow:none}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text);-webkit-tap-highlight-color:transparent}
+main{max-width:760px;margin:auto;padding:18px 16px 110px}
+h1{font-size:22px;margin:0}h2{font-size:19px;margin:0 0 4px}h3{font-size:16px;margin:26px 0 10px}h4{margin:0 0 8px;font-size:15px}
+.appbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.date{color:var(--muted);font-size:14px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px;margin:12px 0;box-shadow:var(--shadow)}
+button{background:var(--accent);color:#fff;border:0;border-radius:14px;padding:12px 16px;cursor:pointer;font-weight:700;font-size:15px;font-family:inherit}
 button.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
-button.small{padding:5px 10px;font-size:13px}
-input,select,textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);margin:5px 0}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.grow{flex:1}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.stat{text-align:center}.stat b{font-size:26px;display:block}
-.bar{height:12px;background:var(--border);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
-.muted{color:var(--muted);font-size:14px}.quote{font-size:18px;text-align:center;line-height:1.7}
-nav{display:flex;gap:6px;overflow:auto;padding:8px 0}nav button{white-space:nowrap}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.gallery img,.gallery video{width:100%;height:130px;object-fit:cover;border-radius:12px}
-.heat{display:grid;grid-template-columns:repeat(26,1fr);gap:3px}.heat i{aspect-ratio:1;border-radius:3px;background:var(--border)}
-.badge{display:inline-block;background:var(--accent2);color:#fff;border-radius:99px;padding:3px 10px;margin:2px;font-size:13px}
-.alert{border-inline-start:4px solid #f59e0b}
-#auth{max-width:420px;margin:8vh auto}
-.timer{font-size:56px;text-align:center;font-weight:800}
-.hidden{display:none}
-.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.catcard{cursor:pointer;text-align:start;width:100%;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:16px}
-.catcard:hover{border-color:var(--accent)}
-.step{border:1px solid var(--border);border-radius:12px;padding:12px;margin:10px 0}
-.step h4{margin:0 0 8px;font-size:15px}
-label{font-size:13px;color:var(--muted);display:block;margin-top:8px}
-.err{color:var(--danger);font-size:14px;min-height:18px}
-.preview img,.preview video{max-width:100%;max-height:220px;border-radius:12px}
-.beforeafter{display:flex;gap:10px;align-items:center;font-weight:700;font-size:17px}
-.chip{display:inline-block;border:1px solid var(--border);border-radius:99px;padding:2px 10px;font-size:12px;margin:2px}
+button.small{padding:7px 12px;font-size:13px;border-radius:10px}
 button:disabled{opacity:.45;cursor:not-allowed}
-.crumb{font-size:14px;color:var(--muted)}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--text);margin:5px 0;font-family:inherit;font-size:15px}
+label{font-size:13px;color:var(--muted);display:block;margin-top:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.grow{flex:1}.hidden{display:none!important}
+.muted{color:var(--muted);font-size:14px}.err{color:var(--danger);font-size:14px;min-height:18px}
+.bar{height:10px;background:var(--border);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .4s}
+.chip{display:inline-flex;align-items:center;gap:4px;background:var(--soft);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600}
+.badge{display:inline-block;background:var(--accent2);color:#fff;border-radius:99px;padding:3px 10px;margin:2px;font-size:13px}
+.hero{display:flex;gap:18px;align-items:center}
+.ring{position:relative;width:118px;height:118px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .val b{font-size:28px;line-height:1}.ring .val span{font-size:11px;color:var(--muted)}
+.quote{font-size:16px;line-height:1.7}
+.goalrow{display:flex;gap:12px;align-items:center;width:100%;text-align:start;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:18px;padding:16px;margin:10px 0;box-shadow:var(--shadow);cursor:pointer}
+.goalrow .mini{position:relative;width:54px;height:54px;flex:none}
+.goalrow .mini svg{transform:rotate(-90deg)}
+.goalrow .mini b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.catcard{cursor:pointer;text-align:start;width:100%;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.catcard:hover,.goalrow:hover{border-color:var(--accent)}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:20}
+.bottomnav button{background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;padding:6px 10px;border-radius:14px}
+.bottomnav button .ic{font-size:21px;line-height:1}
+.bottomnav button.on{color:var(--accent);background:var(--soft)}
+.fab{position:fixed;bottom:92px;inset-inline-end:18px;width:58px;height:58px;border-radius:50%;font-size:28px;line-height:1;box-shadow:0 6px 20px rgba(124,58,237,.4);z-index:21;padding:0}
+.sheet{position:fixed;inset:0;background:rgba(10,12,24,.5);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheet .box{background:var(--card);width:min(560px,100%);border-radius:24px 24px 0 0;padding:20px;max-height:86vh;overflow:auto}
+.sheet .opt{display:flex;width:100%;text-align:start;background:var(--soft);color:var(--text);margin:8px 0;align-items:center;gap:12px}
+.step{border:1px solid var(--border);border-radius:16px;padding:14px;margin:10px 0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.gallery img,.gallery video{width:100%;height:130px;object-fit:cover;border-radius:14px}
+.heat{display:grid;grid-template-columns:repeat(26,1fr);gap:3px}.heat i{aspect-ratio:1;border-radius:3px;background:var(--border)}
+.alert{border-inline-start:4px solid #f59e0b}
+.preview img,.preview video{max-width:100%;max-height:220px;border-radius:14px}
+.beforeafter{display:flex;gap:10px;align-items:center;font-weight:700;font-size:17px}
+.timer{font-size:56px;text-align:center;font-weight:800;margin:10px 0}
+#auth{max-width:420px;margin:8vh auto}
+details{margin:10px 0}summary{cursor:pointer;font-weight:700;padding:6px 0}
+.crumb{font-size:14px;color:var(--muted);margin:8px 0}
+.empty{text-align:center;padding:34px 18px}
+.empty .big{font-size:44px}
+@media(min-width:900px){.bottomnav{left:50%;right:auto;transform:translateX(-50%);width:640px;border-radius:22px 22px 0 0;border-inline:1px solid var(--border)}}
 </style></head><body>
-<header><h1>🎯 <span data-i="title"></span></h1><div class="row">
-<button class="ghost small" onclick="toggleLang()" id="langBtn">EN</button>
-<button class="ghost small" onclick="toggleTheme()">🌓</button>
-<button class="ghost small hidden" id="logoutBtn" onclick="logout()" data-i="logout"></button></div></header>
 <main>
-<section id="auth" class="card">
+<section id="auth" class="card hidden">
 <h2 data-i="welcome"></h2><p class="muted" data-i="authHint"></p>
 <input id="name" data-ph="name"><input id="email" type="email" data-ph="email"><input id="password" type="password" data-ph="password">
 <div class="row"><button class="grow" onclick="auth('login')" data-i="login"></button><button class="grow ghost" onclick="auth('register')" data-i="register"></button></div>
-<p id="authErr" style="color:var(--danger)"></p></section>
+<p id="authErr" class="err"></p>
+<div class="row"><button class="ghost small" onclick="toggleLang()" id="langBtn2">EN</button>
+<button class="ghost small" onclick="toggleTheme()">🌓</button></div></section>
 
 <section id="app" class="hidden">
-<div class="card quote" id="quote"></div>
-<div class="grid" id="stats"></div>
-<div id="alerts"></div><div id="msgs"></div>
-<nav id="tabs"></nav>
+<div class="appbar"><h1 id="pageTitle"></h1>
+<div class="row"><button class="ghost small" onclick="toggleLang()" id="langBtn">EN</button>
+<button class="ghost small" onclick="toggleTheme()">🌓</button></div></div>
+<div class="date" id="dateLine"></div>
 <div id="view"></div>
 </section></main>
+<nav class="bottomnav hidden" id="bottomNav"></nav>
+<button class="fab hidden" id="fab" onclick="openSheet()">+</button>
+<div id="sheetRoot"></div>
 <script>
 const I={
 ar:{title:"أهداف محمود",logout:"خروج",welcome:"أهلًا بيك 👋",authHint:"اعمل حساب أو سجل دخول، بياناتك هتظهر على أي جهاز.",name:"الاسم",email:"الإيميل",password:"كلمة السر (8+)",login:"تسجيل دخول",register:"حساب جديد",
-streak:"يوم streak",points:"نقطة",level:"مستوى",proofs:"إثبات",dash:"الرئيسية",weekly:"معرض الإثباتات",statsTab:"إحصائيات",focus:"تركيز",more:"المزيد",
-addTrack:"قسم جديد",trackName:"اسم القسم",addGoal:"هدف جديد",goalTitle:"عنوان الهدف",target:"المستهدف الرقمي",unit:"الوحدة",deadline:"الموعد النهائي",
-addProof:"تسجيل تقدم بإثبات",amount:"الزيادة الرقمية",note:"وصف (اختياري)",proofReq:"لازم ترفع صورة أو فيديو أو PDF عشان النسبة تزيد",
-subgoals:"خطوات فرعية",addSub:"خطوة جديدة",startPhoto:"صورة البداية (قبل)",beforeAfter:"قبل / بعد",latest:"آخر إثبات",
-challenge:"تحدي الأسبوع",addChallenge:"تحدي جديد",claim:"استلم النقاط",review:"المراجعة الأسبوعية",heatmap:"تقويم الإنجاز",
-idle:"قسم واقف من",days:"يوم",smallStep:"خطوة صغيرة للرجوع: ارفع إثبات واحد بس النهاردة.",
-focusStart:"ابدأ التركيز",focusStop:"إنهاء وتسجيل كإثبات",minutes:"الدقائق",chooseGoal:"اختار الهدف",
+home:"الرئيسية",categories:"الأقسام",proofsTab:"الإثباتات",statsTab:"إحصائيات",more:"حسابي",
+today:"النهاردة",overall:"تقدمك العام",streak:"يوم streak",points:"نقطة",level:"مستوى",proofs:"إثبات",todayProofs:"إثباتات النهاردة",
+focusGoals:"ركز على دول",allGoals:"كل الأهداف",quickAdd:"إضافة سريعة",addCategory:"قسم جديد",addGoal:"هدف جديد",logProgress:"تسجيل تقدم",
+categoryName:"اسم القسم (مثال: الطب)",goalsCount:"هدف",openCategory:"افتح القسم",back:"رجوع",backCats:"رجوع للأقسام",backCat:"رجوع للقسم",
+empty:"لسه فاضي — ضيف أول قسم، وجواه أهدافك. مثال: الطب ← دورة ECG.",noGoals:"مفيش أهداف في القسم ده لسه — ضيف أول هدف.",
+goalTitle:"عنوان الهدف",goalType:"نوع الهدف",numeric:"رقمي (عدد/وحدة)",stepsType:"خطوات (قائمة مهام)",target:"المستهدف الرقمي",unit:"الوحدة",
+stepsList:"الخطوات (كل خطوة في سطر)",deadline:"الموعد النهائي",startPhotoOpt:"صورة بداية (اختياري)",category:"القسم",
+step1:"١) بيانات الهدف",step2:"٢) المستهدف",step3:"٣) اختياري",createGoal:"إنشاء الهدف",
+errTitle:"اكتب عنوان الهدف",errTarget:"المستهدف لازم يكون رقم أكبر من صفر",errSteps:"اكتب خطوة واحدة على الأقل",errName:"اكتب اسم القسم",
+pStep1:"١) قد ايه أنجزت؟",pStep2:"٢) ارفع الإثبات (إلزامي)",pStep3:"٣) وصف ونتيجة",modeIncrease:"زيادة على الحالي",modeSet:"الرقم الجديد الكلي",
+amount:"الزيادة الرقمية",note:"وصف (اختياري)",proofReq:"لازم ترفع صورة أو فيديو أو PDF عشان النسبة تزيد",confirmProof:"تأكيد وحفظ الإثبات",
+before:"قبل",after:"بعد",errAmount:"اكتب رقم صحيح أكبر من أو يساوي صفر",errFile:"اختار ملف إثبات الأول (صورة/فيديو/PDF)",
+subgoals:"الخطوات",addSub:"خطوة جديدة",completeStep:"إتمام الخطوة بإثبات",beforeAfter:"قبل / بعد",startPhoto:"صورة البداية",latest:"آخر إثبات",recentProofs:"آخر الإثباتات",
+challenge:"تحدي الأسبوع",challenges:"التحديات الأسبوعية",claim:"استلم النقاط",done:"تم ✓",del:"حذف",
+proofsGallery:"معرض الإثباتات",allCategories:"كل الأقسام",allGoalsF:"كل الأهداف",allTypes:"كل الأنواع",typeImage:"صور",typeVideo:"فيديو",typePdf:"PDF",typeFocus:"جلسات تركيز",
+weekOf:"أسبوع",reached:"وصل الهدف لـ",noProofsFiltered:"مفيش إثباتات مطابقة للفلتر.",
+review:"المراجعة الأسبوعية",weekProofs:"إثباتات الأسبوع ده",best:"أكتر قسم تقدم",worst:"أقل قسم",badges:"شارات",heatmap:"تقويم الإنجاز",
+focus:"مؤقت التركيز",focusStart:"ابدأ التركيز",focusStop:"إنهاء وتسجيل كإثبات",minutes:"الدقائق",chooseGoal:"اختار الهدف",
 message:"رسالة لنفسك",msgText:"اكتب رسالة تظهرلك بعد...",week:"بعد أسبوع",month:"بعد شهر",send:"احفظ الرسالة",
-rewards:"مكافآت",addReward:"مكافأة جديدة",rewardTitle:"المكافأة",rewardPoints:"تكلفتها بالنقاط",
-empty:"لسه فاضي — ضيف أول قسم، وجواه أهدافك. مثال: الطب ← دورة ECG.",dup:"الملف ده اترفع قبل كده! ترفعه تاني؟",done:"تم ✓",del:"حذف",
-weekProofs:"إثباتات الأسبوع ده",best:"أكتر قسم تقدم",worst:"أقل قسم",badges:"شارات",noProofs:"مفيش إثباتات الأسبوع ده لسه.",categories:"الأقسام",category:"القسم",addCategory:"قسم جديد",categoryName:"اسم القسم (مثال: الطب)",goalsCount:"هدف",openCategory:"افتح القسم",back:"رجوع للأقسام",noGoals:"مفيش أهداف في القسم ده لسه — ضيف أول هدف.",goalType:"نوع الهدف",numeric:"رقمي (عدد/وحدة)",stepsType:"خطوات (قائمة مهام)",stepsList:"الخطوات (كل خطوة في سطر)",startPhotoOpt:"صورة بداية (اختياري)",step1:"١) بيانات الهدف",step2:"٢) المستهدف",step3:"٣) اختياري",createGoal:"إنشاء الهدف",errTitle:"اكتب عنوان الهدف",errTarget:"المستهدف لازم يكون رقم أكبر من صفر",errSteps:"اكتب خطوة واحدة على الأقل",errCategory:"اختار قسم الأول",errName:"اكتب اسم القسم",logProgress:"تسجيل تقدم جديد",pStep1:"١) قد ايه أنجزت؟",pStep2:"٢) ارفع الإثبات (إلزامي)",pStep3:"٣) وصف ونتيجة",modeIncrease:"زيادة على الحالي",modeSet:"الرقم الجديد الكلي",confirmProof:"تأكيد وحفظ الإثبات",before:"قبل",after:"بعد",errAmount:"اكتب رقم صحيح أكبر من أو يساوي صفر",errFile:"اختار ملف إثبات الأول (صورة/فيديو/PDF)",completeStep:"إتمام الخطوة بإثبات",proofsGallery:"معرض الإثباتات",allCategories:"كل الأقسام",allGoals:"كل الأهداف",allTypes:"كل الأنواع",typeImage:"صور",typeVideo:"فيديو",typePdf:"PDF",typeFocus:"جلسات تركيز",weekOf:"أسبوع",reached:"وصل الهدف لـ",noProofsFiltered:"مفيش إثباتات مطابقة للفلتر.",exampleCat:"مثال: قسم الطب جواه دورة ECG ودورة كذا...",},
+rewards:"المكافآت",addReward:"مكافأة جديدة",rewardTitle:"المكافأة",rewardPoints:"تكلفتها بالنقاط",
+idle:"قسم واقف من",days:"يوم",smallStep:"خطوة صغيرة للرجوع: ارفع إثبات واحد بس النهاردة.",
+dup:"الملف ده اترفع قبل كده! ترفعه تاني؟",settings:"الإعدادات",language:"اللغة",theme:"المظهر",account:"الحساب",
+exampleCat:"مثال: قسم الطب جواه دورة ECG ودورة كذا...",pickCategory:"اختار القسم الأول",noCatsYet:"اعمل قسم الأول من تبويب الأقسام",close:"إغلاق",deadlineIn:"الموعد",completed:"مكتمل 🎉"},
 en:{title:"Mahmoud's Goals",logout:"Logout",welcome:"Welcome 👋",authHint:"Create an account or log in; your data syncs on any device.",name:"Name",email:"Email",password:"Password (8+)",login:"Log in",register:"Create account",
-streak:"day streak",points:"points",level:"level",proofs:"proofs",dash:"Dashboard",weekly:"Proofs gallery",statsTab:"Stats",focus:"Focus",more:"More",
-addTrack:"New category",trackName:"Category name",addGoal:"New goal",goalTitle:"Goal title",target:"Numeric target",unit:"Unit",deadline:"Deadline",
-addProof:"Log progress with proof",amount:"Numeric increase",note:"Description (optional)",proofReq:"Upload a photo, video or PDF — progress only increases with proof",
-subgoals:"Sub-steps",addSub:"New step",startPhoto:"Start photo (before)",beforeAfter:"Before / After",latest:"Latest proof",
-challenge:"Weekly challenge",addChallenge:"New challenge",claim:"Claim points",review:"Weekly review",heatmap:"Achievement calendar",
-idle:"Category idle for",days:"days",smallStep:"Small comeback step: upload just one proof today.",
-focusStart:"Start focus",focusStop:"Finish & log as proof",minutes:"Minutes",chooseGoal:"Choose goal",
+home:"Home",categories:"Categories",proofsTab:"Proofs",statsTab:"Stats",more:"Account",
+today:"Today",overall:"Overall progress",streak:"day streak",points:"points",level:"level",proofs:"proofs",todayProofs:"proofs today",
+focusGoals:"Focus on these",allGoals:"All goals",quickAdd:"Quick add",addCategory:"New category",addGoal:"New goal",logProgress:"Log progress",
+categoryName:"Category name (e.g. Medicine)",goalsCount:"goals",openCategory:"Open category",back:"Back",backCats:"Back to categories",backCat:"Back to category",
+empty:"Empty — add your first category, then goals inside it. E.g. Medicine → ECG course.",noGoals:"No goals in this category yet — add the first one.",
+goalTitle:"Goal title",goalType:"Goal type",numeric:"Numeric (amount/unit)",stepsType:"Steps (task list)",target:"Numeric target",unit:"Unit",
+stepsList:"Steps (one per line)",deadline:"Deadline",startPhotoOpt:"Start photo (optional)",category:"Category",
+step1:"1) Goal details",step2:"2) Target",step3:"3) Optional",createGoal:"Create goal",
+errTitle:"Enter a goal title",errTarget:"Target must be a number greater than zero",errSteps:"Add at least one step",errName:"Enter a category name",
+pStep1:"1) How much did you do?",pStep2:"2) Upload proof (required)",pStep3:"3) Description & result",modeIncrease:"Increase over current",modeSet:"New total value",
+amount:"Numeric increase",note:"Description (optional)",proofReq:"Upload a photo, video or PDF — progress only increases with proof",confirmProof:"Confirm & save proof",
+before:"Before",after:"After",errAmount:"Enter a valid number (0 or more)",errFile:"Choose a proof file first (photo/video/PDF)",
+subgoals:"Steps",addSub:"New step",completeStep:"Complete step with proof",beforeAfter:"Before / After",startPhoto:"Start photo",latest:"Latest proof",recentProofs:"Recent proofs",
+challenge:"Weekly challenge",challenges:"Weekly challenges",claim:"Claim points",done:"Done ✓",del:"Delete",
+proofsGallery:"Proofs gallery",allCategories:"All categories",allGoalsF:"All goals",allTypes:"All types",typeImage:"Images",typeVideo:"Video",typePdf:"PDF",typeFocus:"Focus sessions",
+weekOf:"Week of",reached:"Goal reached",noProofsFiltered:"No proofs match this filter.",
+review:"Weekly review",weekProofs:"This week's proofs",best:"Most active category",worst:"Least active",badges:"Badges",heatmap:"Achievement calendar",
+focus:"Focus timer",focusStart:"Start focus",focusStop:"Finish & log as proof",minutes:"Minutes",chooseGoal:"Choose goal",
 message:"Message to yourself",msgText:"Write a message to appear after...",week:"1 week",month:"1 month",send:"Save message",
 rewards:"Rewards",addReward:"New reward",rewardTitle:"Reward",rewardPoints:"Cost in points",
-empty:"Empty — add your first category, then goals inside it. E.g. Medicine → ECG course.",dup:"This exact file was uploaded before! Upload again?",done:"Done ✓",del:"Delete",
-weekProofs:"This week's proofs",best:"Most active category",worst:"Least active",badges:"Badges",noProofs:"No proofs this week yet.",categories:"Categories",category:"Category",addCategory:"New category",categoryName:"Category name (e.g. Medicine)",goalsCount:"goals",openCategory:"Open category",back:"Back to categories",noGoals:"No goals in this category yet — add the first one.",goalType:"Goal type",numeric:"Numeric (amount/unit)",stepsType:"Steps (task list)",stepsList:"Steps (one per line)",startPhotoOpt:"Start photo (optional)",step1:"1) Goal details",step2:"2) Target",step3:"3) Optional",createGoal:"Create goal",errTitle:"Enter a goal title",errTarget:"Target must be a number greater than zero",errSteps:"Add at least one step",errCategory:"Choose a category first",errName:"Enter a category name",logProgress:"Log new progress",pStep1:"1) How much did you do?",pStep2:"2) Upload proof (required)",pStep3:"3) Description & result",modeIncrease:"Increase over current",modeSet:"New total value",confirmProof:"Confirm & save proof",before:"Before",after:"After",errAmount:"Enter a valid number (0 or more)",errFile:"Choose a proof file first (photo/video/PDF)",completeStep:"Complete step with proof",proofsGallery:"Proofs gallery",allCategories:"All categories",allGoals:"All goals",allTypes:"All types",typeImage:"Images",typeVideo:"Video",typePdf:"PDF",typeFocus:"Focus sessions",weekOf:"Week of",reached:"Goal reached",noProofsFiltered:"No proofs match this filter.",exampleCat:"e.g. Medicine category with ECG course and more...",}};
-let lang=localStorage.lang||"ar", tab="dash", D=null, timerInt=null, timerEnd=0, selCat=null, gf={cat:"",goal:"",type:""};
+idle:"Category idle for",days:"days",smallStep:"Small comeback step: upload just one proof today.",
+dup:"This exact file was uploaded before! Upload again?",settings:"Settings",language:"Language",theme:"Theme",account:"Account",
+exampleCat:"e.g. Medicine category with ECG course and more...",pickCategory:"Pick a category first",noCatsYet:"Create a category first in the Categories tab",close:"Close",deadlineIn:"Deadline",completed:"Completed 🎉"}};
+let lang=localStorage.lang||"ar", tab="home", D=null, Q=null, timerInt=null, selCat=null, selGoal=null, gf={cat:"",goal:"",type:""};
 const t=k=>I[lang][k]||k;
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function pct(g){return g.target>0?Math.min(100,Math.round(g.current/g.target*100)):0;}
+function cats(){return D.categories||D.tracks||[];}
 function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
 document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
 document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=t(e.dataset.ph));
-document.getElementById("langBtn").textContent=lang==="ar"?"EN":"عربي";}
+$("langBtn").textContent=lang==="ar"?"EN":"عربي";const b2=$("langBtn2");if(b2)b2.textContent=lang==="ar"?"EN":"عربي";}
 function toggleLang(){lang=lang==="ar"?"en":"ar";localStorage.lang=lang;applyLang();render();}
 function toggleTheme(){document.body.classList.toggle("dark");localStorage.theme=document.body.classList.contains("dark")?"dark":"light";}
 if(localStorage.theme==="dark")document.body.classList.add("dark");
 async function api(p,m="GET",b){const r=await fetch(p,{method:m,headers:b?{"content-type":"application/json"}:{},body:b?JSON.stringify(b):undefined});
 const j=await r.json().catch(()=>({}));if(!r.ok)throw j;return j;}
-async function auth(kind){try{await api("/api/"+kind,"POST",{name:name.value,email:email.value,password:password.value});load();}
-catch(e){authErr.textContent=e.error||"error";}}
+async function auth(kind){try{await api("/api/"+kind,"POST",{name:$("name").value,email:$("email").value,password:$("password").value});load();}
+catch(e){$("authErr").textContent=e.error||"error";}}
 async function logout(){await api("/api/logout","POST");location.reload();}
-async function load(){try{D=await api("/api/data");}catch(e){return;}
-authEl(false);renderQuote();render();}
-function authEl(show){document.getElementById("auth").classList.toggle("hidden",!show);
-document.getElementById("app").classList.toggle("hidden",show);
-document.getElementById("logoutBtn").classList.toggle("hidden",show);}
-async function renderQuote(){const q=await api("/api/quote");
-document.getElementById("quote").innerHTML="💬 "+(lang==="ar"?q.ar:q.en)+"<div class='muted'>"+(lang==="ar"?q.en:q.ar)+"</div>";}
-function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
-function render(){if(!D)return;const s=D.stats;
-document.getElementById("stats").innerHTML=
-`<div class="card stat"><b>🔥 ${s.streak}</b>${t("streak")}</div>
-<div class="card stat"><b>⭐ ${s.points}</b>${t("points")}</div>
-<div class="card stat"><b>🏆 ${s.level}</b>${t("level")}</div>
-<div class="card stat"><b>📎 ${s.totalProofs}</b>${t("proofs")}</div>`;
-document.getElementById("alerts").innerHTML=D.idle.map(x=>
-`<div class="card alert">⚠️ ${t("idle")} <b>${esc(x.name)}</b>: ${x.daysIdle>900?"—":x.daysIdle} ${t("days")}. ${t("smallStep")}</div>`).join("");
-document.getElementById("msgs").innerHTML=D.messages.map(m=>`<div class="card">💌 ${esc(m.text)}</div>`).join("");
-const tabs=[["dash","dash"],["weekly","weekly"],["stats","statsTab"],["focus","focus"],["more","more"]];
-document.getElementById("tabs").innerHTML=tabs.map(x=>`<button class="${tab===x[0]?"":"ghost"}" onclick="tab='${x[0]}';render()">${t(x[1])}</button>`).join("");
-({dash:vDash,weekly:vWeekly,stats:vStats,focus:vFocus,more:vMore})[tab]();}
-function pct(g){return g.target>0?Math.min(100,Math.round(g.current/g.target*100)):0;}
-function goalCard(g){const p=pct(g);
-const subs=D.subgoals.filter(x=>x.goal_id===g.id);
-const latest=D.proofs.find(x=>x.goal_id===g.id&&x.kind!=="start"&&x.mime&&x.mime.startsWith("image"));
-const isSteps=g.kind==="steps";
-return `<div class="card"><div class="row"><b class="grow">${esc(g.title)}</b>
-<span class="chip">${isSteps?t("stepsType"):t("numeric")}</span>
-<span>${g.current} / ${g.target} ${esc(g.unit||"")} • ${p}%</span></div>
-<div class="bar"><i style="width:${p}%"></i></div>
-${g.deadline?`<div class="muted">⏰ ${t("deadline")}: ${g.deadline}</div>`:""}
-${isSteps?"":`<details open><summary><b>📎 ${t("logProgress")}</b></summary>
-<div class="step"><h4>${t("pStep1")}</h4>
-<div class="row"><select id="mode-${g.id}" class="grow" onchange="proofPreview(${g.id})">
-<option value="increase">${t("modeIncrease")}</option><option value="set">${t("modeSet")}</option></select>
-<input type="number" step="any" min="0" id="amt-${g.id}" placeholder="${t("amount")}" class="grow" oninput="proofPreview(${g.id})"></div></div>
-<div class="step"><h4>${t("pStep2")}</h4>
-<input type="file" id="file-${g.id}" accept="image/*,video/*,application/pdf" onchange="proofPreview(${g.id})">
-<div class="preview" id="prev-${g.id}"></div><div class="muted">${t("proofReq")}</div></div>
-<div class="step"><h4>${t("pStep3")}</h4>
-<input id="note-${g.id}" placeholder="${t("note")}">
-<div class="beforeafter"><span>${t("before")}: ${p}%</span><span>←</span><span id="after-${g.id}">${t("after")}: ${p}%</span></div>
-<div class="err" id="perr-${g.id}"></div>
-<button id="confirm-${g.id}" disabled onclick="uploadProof(${g.id})">✅ ${t("confirmProof")}</button></div></details>`}
-<details ${isSteps?"open":""}><summary>${t("subgoals")} (${subs.filter(x=>x.done).length}/${subs.length})</summary>
-${subs.map(x=>`<div class="step"><div>${x.done?"✅":"⬜"} ${esc(x.title)}</div>
-${x.done?"":`<div class="row"><input type="file" id="subfile-${x.id}" accept="image/*,video/*,application/pdf" class="grow">
-<button class="small" onclick="completeSub(${g.id},${x.id})">📎 ${t("completeStep")}</button></div>`}</div>`).join("")}
-<div class="row"><input id="sub-${g.id}" placeholder="${t("addSub")}" class="grow"><button class="small" onclick="addSub(${g.id})">+</button></div></details>
-<details><summary>${t("beforeAfter")}</summary>
-<div class="gallery">${g.start_proof?`<div><img src="/api/proofs/${g.start_proof}/file"><div class="muted">${t("startPhoto")}</div></div>`:""}
-${latest?`<div><img src="/api/proofs/${latest.id}/file"><div class="muted">${t("latest")}</div></div>`:""}</div>
-<input type="file" id="start-${g.id}" accept="image/*"><button class="small ghost" onclick="uploadStart(${g.id})">${t("startPhoto")}</button></details>
-<button class="small ghost" onclick="del('goals',${g.id})">${t("del")}</button></div>`;}
-function proofPreview(gid){const g=D.goals.find(x=>x.id===gid);if(!g)return;
-const amtEl=document.getElementById("amt-"+gid),mode=document.getElementById("mode-"+gid).value;
-const f=document.getElementById("file-"+gid).files[0];
-const amt=parseFloat(amtEl.value);const validAmt=isFinite(amt)&&amt>=0;
-const newCur=validAmt?(mode==="set"?amt:g.current+amt):g.current;
-const after=g.target>0?Math.min(100,Math.round(newCur/g.target*100)):0;
-document.getElementById("after-"+gid).textContent=`${t("after")}: ${after}% (${newCur} / ${g.target} ${g.unit||""})`;
-const prev=document.getElementById("prev-"+gid);
-if(f){const url=URL.createObjectURL(f);
-prev.innerHTML=f.type.startsWith("image")?`<img src="${url}">`:f.type.startsWith("video")?`<video src="${url}" controls></video>`:`<div>📄 ${esc(f.name)} (${(f.size/1048576).toFixed(2)} MB)</div>`;}
-else prev.innerHTML="";
-document.getElementById("perr-"+gid).textContent=!validAmt?t("errAmount"):(!f?t("errFile"):"");
-document.getElementById("confirm-"+gid).disabled=!(validAmt&&f);}
-function addGoalForm(tr){return `<div class="card"><b>➕ ${t("addGoal")} — ${esc(tr.name)}</b>
+async function load(){try{D=await api("/api/data");}catch(e){$("auth").classList.remove("hidden");return;}
+try{Q=await api("/api/quote");}catch(e){}
+$("auth").classList.add("hidden");$("app").classList.remove("hidden");
+$("bottomNav").classList.remove("hidden");$("fab").classList.remove("hidden");render();}
+function go(newTab){tab=newTab;if(newTab!=="cats"){selCat=null;selGoal=null;}closeSheet();render();window.scrollTo(0,0);}
+function openCat(id){tab="cats";selCat=id;selGoal=null;closeSheet();render();window.scrollTo(0,0);}
+function openGoal(id){const g=D.goals.find(x=>x.id===id);if(!g)return;tab="cats";selCat=g.track_id;selGoal=id;closeSheet();render();window.scrollTo(0,0);}
+function ring(p,size,stroke){const r=(size-stroke)/2,c=2*Math.PI*r;
+return `<svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--border)" stroke-width="${stroke}"/>
+<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--accent)" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}"/></svg>`;}
+function render(){if(!D)return;applyLang();
+$("dateLine").textContent=new Date().toLocaleDateString(lang==="ar"?"ar-EG":"en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const titles={home:t("today"),cats:t("categories"),proofs:t("proofsGallery"),stats:t("statsTab"),more:t("more")};
+$("pageTitle").textContent="🎯 "+(selGoal&&tab==="cats"?t("categories"):titles[tab]);
+const nav=[["home","🏠"],["cats","📁"],["proofs","📎"],["stats","📊"],["more","👤"]];
+$("bottomNav").innerHTML=nav.map(x=>`<button class="${tab===x[0]?"on":""}" onclick="go('${x[0]}')"><span class="ic">${x[1]}</span>${t(x[0]==="cats"?"categories":x[0]==="proofs"?"proofsTab":x[0])}</button>`).join("");
+({home:vHome,cats:vCats,proofs:vProofs,stats:vStats,more:vMore})[tab]();}
+function goalRow(g){const p=pct(g);const cat=cats().find(c=>c.id===g.track_id);
+return `<button class="goalrow" onclick="openGoal(${g.id})">
+<span class="mini">${ring(p,54,6)}<b>${p}%</b></span>
+<span class="grow"><b>${esc(g.title)}</b><br><span class="muted">${cat?esc(cat.name)+" • ":""}${g.current} / ${g.target} ${esc(g.unit||"")}${g.deadline?" • ⏰ "+g.deadline:""}${p>=100?" • "+t("completed"):""}</span></span>
+<span class="muted">${lang==="ar"?"‹":"›"}</span></button>`;}
+function vHome(){const s=D.stats;const gs=D.goals;
+const overall=gs.length?Math.round(gs.reduce((a,g)=>a+pct(g),0)/gs.length):0;
+const todayKey=new Date().toISOString().slice(0,10);
+const todayCount=D.proofs.filter(p=>p.kind!=="start"&&new Date(p.created).toISOString().slice(0,10)===todayKey).length;
+const focus=gs.filter(g=>pct(g)<100).sort((a,b)=>{
+const da=a.deadline?new Date(a.deadline).getTime():Infinity,db=b.deadline?new Date(b.deadline).getTime():Infinity;
+if(da!==db)return da-db;return pct(b)-pct(a);}).slice(0,3);
+let h=`<div class="card hero"><div class="ring">${ring(overall,118,11)}<div class="val"><b>${overall}%</b><span>${t("overall")}</span></div></div>
+<div class="grow"><div class="row">
+<span class="chip">🔥 ${s.streak} ${t("streak")}</span><span class="chip">⭐ ${s.points} ${t("points")}</span>
+<span class="chip">🏆 ${t("level")} ${s.level}</span><span class="chip">📎 ${todayCount} ${t("todayProofs")}</span></div>
+${Q?`<p class="quote">💬 ${esc(lang==="ar"?Q.ar:Q.en)}</p>`:""}</div></div>`;
+h+=D.messages.map(m=>`<div class="card">💌 ${esc(m.text)}</div>`).join("");
+h+=D.idle.filter(x=>x.daysIdle>=3&&x.daysIdle<900).map(x=>
+`<div class="card alert">⚠️ ${t("idle")} <b>${esc(x.name)}</b>: ${x.daysIdle} ${t("days")}. ${t("smallStep")}</div>`).join("");
+if(!cats().length){h+=`<div class="card empty"><div class="big">🎯</div><p>${t("empty")}</p>
+<button onclick="go('cats')">➕ ${t("addCategory")}</button></div>`;}
+else if(focus.length){h+=`<h3>${t("focusGoals")}</h3>`+focus.map(goalRow).join("");}
+else if(gs.length){h+=`<div class="card empty"><div class="big">🎉</div><p>${t("completed")}</p></div>`;}
+if(cats().length){h+=`<h3>${t("categories")}</h3><div class="catgrid">`+cats().slice(0,4).map(catCard).join("")+`</div>`;}
+$("view").innerHTML=h;}
+function catCard(tr){return `<button class="catcard" onclick="openCat(${tr.id})">
+<div class="row"><b class="grow" style="font-size:17px">${esc(tr.icon||"📁")} ${esc(tr.name)}</b><span>${tr.percent||0}%</span></div>
+<div class="bar" style="margin:12px 0"><i style="width:${tr.percent||0}%"></i></div>
+<div class="muted">${tr.goal_count||0} ${t("goalsCount")}</div></button>`;}
+function vCats(){if(selGoal)return vGoalDetail();
+if(selCat===null){let h=`<div class="muted">${t("exampleCat")}</div>`;
+if(!cats().length)h+=`<div class="card empty"><div class="big">📁</div><p>${t("empty")}</p></div>`;
+h+=`<div class="catgrid" style="margin-top:12px">`+cats().map(catCard).join("")+`</div>`;
+h+=`<div class="card"><b>➕ ${t("addCategory")}</b><div class="row"><input id="trackName" placeholder="${t("categoryName")}" class="grow">
+<input type="color" id="trackColor" value="#7c3aed" style="width:60px"><button onclick="addTrack()">+</button></div>
+<div class="err" id="catErr"></div></div>`;
+$("view").innerHTML=h;return;}
+const tr=cats().find(x=>x.id===selCat);if(!tr){selCat=null;return vCats();}
+const gs=D.goals.filter(g=>g.track_id===tr.id);
+let h=`<button class="ghost small" onclick="selCat=null;render()">← ${t("backCats")}</button>
+<div class="card"><div class="row"><h2 class="grow">${esc(tr.icon||"📁")} ${esc(tr.name)}</h2><b>${tr.percent||0}%</b></div>
+<div class="muted">${tr.goal_count||0} ${t("goalsCount")}</div>
+<div class="bar" style="margin-top:12px"><i style="width:${tr.percent||0}%"></i></div></div>`;
+h+=gs.length?gs.map(goalRow).join(""):`<div class="card empty"><p>${t("noGoals")}</p></div>`;
+h+=`<details class="card"><summary>➕ ${t("addGoal")}</summary>${addGoalForm(tr)}</details>`;
+h+=`<details class="card"><summary>🏁 ${t("challenge")}</summary>
+<input id="ct-${tr.id}" placeholder="${t("challenge")}"><input type="number" id="cn-${tr.id}" placeholder="3">
+<button class="ghost" onclick="addChallenge(${tr.id})">+</button></details>`;
+h+=`<button class="ghost small" onclick="del('categories',${tr.id})">🗑️ ${t("del")} ${t("category")}</button>`;
+$("view").innerHTML=h;}
+function addGoalForm(tr){return `
 <div class="step"><h4>${t("step1")}</h4>
 <label>${t("category")}</label><input value="${esc(tr.name)}" disabled>
 <label>${t("goalTitle")}</label><input id="gt-${tr.id}" placeholder="${t("goalTitle")}">
@@ -177,42 +226,64 @@ function addGoalForm(tr){return `<div class="card"><b>➕ ${t("addGoal")} — ${
 <label>${t("deadline")}</label><input type="date" id="gd-${tr.id}">
 <label>${t("startPhotoOpt")}</label><input type="file" id="gstart-${tr.id}" accept="image/*"></div>
 <div class="err" id="gerr-${tr.id}"></div>
-<button onclick="addGoal(${tr.id})">✅ ${t("createGoal")}</button>
-<hr><b>🏁 ${t("challenge")}</b><input id="ct-${tr.id}" placeholder="${t("challenge")}">
-<input type="number" id="cn-${tr.id}" placeholder="3"><button class="ghost" onclick="addChallenge(${tr.id})">+</button></div>`;}
-function goalTypeToggle(tr){const k=document.getElementById("gk-"+tr).value;
-document.getElementById("gnum-"+tr).classList.toggle("hidden",k!=="numeric");
-document.getElementById("gsteps-"+tr).classList.toggle("hidden",k!=="steps");}
-function vDash(){let h="";
-const cats=D.categories||D.tracks;
-if(selCat===null){
-h+=`<h3>📁 ${t("categories")}</h3><div class="muted">${t("exampleCat")}</div>`;
-if(!cats.length)h+=`<div class="card">${t("empty")}</div>`;
-h+=`<div class="catgrid">`+cats.map(tr=>`<button class="catcard" onclick="selCat=${tr.id};render()">
-<div class="row"><b class="grow" style="font-size:18px">${esc(tr.icon||"📁")} ${esc(tr.name)}</b><span>${tr.percent||0}%</span></div>
-<div class="bar" style="margin:10px 0"><i style="width:${tr.percent||0}%"></i></div>
-<div class="muted">${tr.goal_count||0} ${t("goalsCount")} • ${t("openCategory")} ←</div></button>`).join("")+`</div>`;
-h+=`<div class="card"><b>➕ ${t("addCategory")}</b><div class="row"><input id="trackName" placeholder="${t("categoryName")}" class="grow">
-<input type="color" id="trackColor" value="#7c3aed" style="width:60px"><button onclick="addTrack()">+</button></div>
-<div class="err" id="catErr"></div></div>`;
-}else{
-const tr=cats.find(x=>x.id===selCat);
-if(!tr){selCat=null;return vDash();}
-h+=`<button class="ghost small" onclick="selCat=null;render()">← ${t("back")}</button>
-<div class="crumb">${t("categories")} / <b>${esc(tr.name)}</b></div>
-<h3>${esc(tr.icon||"📁")} ${esc(tr.name)} <button class="small ghost" onclick="del('categories',${tr.id})">${t("del")}</button></h3>
-<div class="row"><span class="grow">${tr.goal_count||0} ${t("goalsCount")}</span><b>${tr.percent||0}%</b></div>
-<div class="bar"><i style="width:${tr.percent||0}%"></i></div>`;
-const gs=D.goals.filter(g=>g.track_id===tr.id);
-h+=gs.length?gs.map(goalCard).join(""):`<div class="card">${t("noGoals")}</div>`;
-h+=addGoalForm(tr);
-}
-h+=D.challenges.map(c=>{const cnt=D.proofs.filter(p=>{const g=D.goals.find(g=>g.id===p.goal_id);
-return g&&g.track_id===c.track_id&&new Date(p.created).toISOString().slice(0,10)>=c.week_start&&p.kind!=="start";}).length;
-const catName=(cats.find(x=>x.id===c.track_id)||{}).name||"";
-return `<div class="card">🏁 ${esc(catName)} — ${esc(c.title)} — ${cnt}/${c.target_count} • +${c.reward}⭐
-${cnt>=c.target_count&&!c.claimed?`<button class="small" onclick="claim('challenges',${c.id})">${t("claim")}</button>`:""} ${c.claimed?t("done"):""}</div>`;}).join("");
-view.innerHTML=h;}
+<button onclick="addGoal(${tr.id})">✅ ${t("createGoal")}</button>`;}
+function goalTypeToggle(tr){const k=$("gk-"+tr).value;
+$("gnum-"+tr).classList.toggle("hidden",k!=="numeric");
+$("gsteps-"+tr).classList.toggle("hidden",k!=="steps");}
+function vGoalDetail(){const g=D.goals.find(x=>x.id===selGoal);
+if(!g){selGoal=null;return vCats();}
+const p=pct(g),cat=cats().find(c=>c.id===g.track_id);
+const subs=D.subgoals.filter(x=>x.goal_id===g.id);
+const proofs=D.proofs.filter(x=>x.goal_id===g.id&&x.kind!=="start");
+const latest=proofs.find(x=>x.mime&&x.mime.startsWith("image"));
+const isSteps=g.kind==="steps";
+let h=`<button class="ghost small" onclick="selGoal=null;render()">← ${t("backCat")}</button>
+<div class="crumb">${t("categories")} / ${cat?esc(cat.name):""} / <b>${esc(g.title)}</b></div>
+<div class="card hero"><div class="ring">${ring(p,118,11)}<div class="val"><b>${p}%</b><span>${g.current}/${g.target} ${esc(g.unit||"")}</span></div></div>
+<div class="grow"><h2>${esc(g.title)}</h2>
+<div class="row"><span class="chip">${isSteps?t("stepsType"):t("numeric")}</span>
+${g.deadline?`<span class="chip">⏰ ${t("deadlineIn")}: ${g.deadline}</span>`:""}
+<span class="chip">📎 ${proofs.length} ${t("proofs")}</span></div>
+<div class="bar" style="margin-top:14px"><i style="width:${p}%"></i></div></div></div>`;
+if(!isSteps){h+=`<div class="card"><h3 style="margin-top:0">📎 ${t("logProgress")}</h3>
+<div class="step"><h4>${t("pStep1")}</h4>
+<div class="row"><select id="mode-${g.id}" class="grow" onchange="proofPreview(${g.id})">
+<option value="increase">${t("modeIncrease")}</option><option value="set">${t("modeSet")}</option></select>
+<input type="number" step="any" min="0" id="amt-${g.id}" placeholder="${t("amount")}" class="grow" oninput="proofPreview(${g.id})"></div></div>
+<div class="step"><h4>${t("pStep2")}</h4>
+<input type="file" id="file-${g.id}" accept="image/*,video/*,application/pdf" onchange="proofPreview(${g.id})">
+<div class="preview" id="prev-${g.id}"></div><div class="muted">${t("proofReq")}</div></div>
+<div class="step"><h4>${t("pStep3")}</h4>
+<input id="note-${g.id}" placeholder="${t("note")}">
+<div class="beforeafter"><span>${t("before")}: ${p}%</span><span>←</span><span id="after-${g.id}">${t("after")}: ${p}%</span></div>
+<div class="err" id="perr-${g.id}"></div>
+<button id="confirm-${g.id}" disabled onclick="uploadProof(${g.id})">✅ ${t("confirmProof")}</button></div></div>`;}
+h+=`<div class="card"><h3 style="margin-top:0">${t("subgoals")} (${subs.filter(x=>x.done).length}/${subs.length})</h3>
+${subs.map(x=>`<div class="step"><div>${x.done?"✅":"⬜"} ${esc(x.title)}</div>
+${x.done?"":`<div class="row"><input type="file" id="subfile-${x.id}" accept="image/*,video/*,application/pdf" class="grow">
+<button class="small" onclick="completeSub(${g.id},${x.id})">📎 ${t("completeStep")}</button></div>`}</div>`).join("")}
+<div class="row"><input id="sub-${g.id}" placeholder="${t("addSub")}" class="grow"><button class="small" onclick="addSub(${g.id})">+</button></div></div>`;
+h+=`<div class="card"><h3 style="margin-top:0">${t("beforeAfter")}</h3>
+<div class="gallery">${g.start_proof?`<div><img src="/api/proofs/${g.start_proof}/file"><div class="muted">${t("startPhoto")}</div></div>`:""}
+${latest?`<div><img src="/api/proofs/${latest.id}/file"><div class="muted">${t("latest")}</div></div>`:""}</div>
+<input type="file" id="start-${g.id}" accept="image/*"><button class="small ghost" onclick="uploadStart(${g.id})">${t("startPhoto")}</button></div>`;
+if(proofs.length){h+=`<h3>${t("recentProofs")}</h3><div class="gallery">`+
+proofs.slice(0,6).map(pr=>`<div>${proofMedia(pr)}<div class="muted">${esc(pr.note||"")}<br>${new Date(pr.created).toLocaleDateString(lang==="ar"?"ar-EG":"en-GB")}${pr.percent_after!=null?" • "+pr.percent_after+"%":""}</div></div>`).join("")+`</div>`;}
+h+=`<div style="margin-top:20px"><button class="ghost small" onclick="del('goals',${g.id})">🗑️ ${t("del")}</button></div>`;
+$("view").innerHTML=h;}
+function proofPreview(gid){const g=D.goals.find(x=>x.id===gid);if(!g)return;
+const amt=parseFloat($("amt-"+gid).value),mode=$("mode-"+gid).value;
+const f=$("file-"+gid).files[0];
+const validAmt=isFinite(amt)&&amt>=0;
+const newCur=validAmt?(mode==="set"?amt:g.current+amt):g.current;
+const after=g.target>0?Math.min(100,Math.round(newCur/g.target*100)):0;
+$("after-"+gid).textContent=`${t("after")}: ${after}% (${newCur} / ${g.target} ${g.unit||""})`;
+const prev=$("prev-"+gid);
+if(f){const url=URL.createObjectURL(f);
+prev.innerHTML=f.type.startsWith("image")?`<img src="${url}">`:f.type.startsWith("video")?`<video src="${url}" controls></video>`:`<div>📄 ${esc(f.name)} (${(f.size/1048576).toFixed(2)} MB)</div>`;}
+else prev.innerHTML="";
+$("perr-"+gid).textContent=!validAmt?t("errAmount"):(!f?t("errFile"):"");
+$("confirm-"+gid).disabled=!(validAmt&&f);}
 function proofMedia(p){if(p.mime&&p.mime.startsWith("image"))return `<img src="/api/proofs/${p.id}/file">`;
 if(p.mime&&p.mime.startsWith("video"))return `<video src="/api/proofs/${p.id}/file" controls></video>`;
 if(p.mime==="application/pdf")return `<a href="/api/proofs/${p.id}/file" target="_blank">📄 PDF</a>`;
@@ -223,18 +294,16 @@ function proofType(p){if(p.kind==="focus")return "focus";
 if(p.mime&&p.mime.startsWith("image"))return "image";
 if(p.mime&&p.mime.startsWith("video"))return "video";
 if(p.mime==="application/pdf")return "pdf";return "other";}
-function vWeekly(){const cats=D.categories||D.tracks;
-let ps=D.proofs.filter(p=>p.kind!=="start");
+function vProofs(){let ps=D.proofs.filter(p=>p.kind!=="start");
 if(gf.cat)ps=ps.filter(p=>String(p.category_id)===gf.cat);
 if(gf.goal)ps=ps.filter(p=>String(p.goal_id)===gf.goal);
 if(gf.type)ps=ps.filter(p=>proofType(p)===gf.type);
-let h=`<h3>🗂️ ${t("proofsGallery")} (${ps.length})</h3>
-<div class="card"><div class="row">
+let h=`<div class="card"><div class="row">
 <select class="grow" onchange="gf.cat=this.value;gf.goal='';render()">
 <option value="">${t("allCategories")}</option>
-${cats.map(c=>`<option value="${c.id}" ${gf.cat==c.id?"selected":""}>${esc(c.name)}</option>`).join("")}</select>
+${cats().map(c=>`<option value="${c.id}" ${gf.cat==c.id?"selected":""}>${esc(c.name)}</option>`).join("")}</select>
 <select class="grow" onchange="gf.goal=this.value;render()">
-<option value="">${t("allGoals")}</option>
+<option value="">${t("allGoalsF")}</option>
 ${D.goals.filter(g=>!gf.cat||String(g.track_id)===gf.cat).map(g=>`<option value="${g.id}" ${gf.goal==g.id?"selected":""}>${esc(g.title)}</option>`).join("")}</select>
 <select class="grow" onchange="gf.type=this.value;render()">
 <option value="">${t("allTypes")}</option>
@@ -242,8 +311,8 @@ ${D.goals.filter(g=>!gf.cat||String(g.track_id)===gf.cat).map(g=>`<option value=
 <option value="video" ${gf.type==="video"?"selected":""}>${t("typeVideo")}</option>
 <option value="pdf" ${gf.type==="pdf"?"selected":""}>${t("typePdf")}</option>
 <option value="focus" ${gf.type==="focus"?"selected":""}>${t("typeFocus")}</option></select></div></div>`;
-if(!ps.length)h+=`<div class="card">${t("noProofsFiltered")}</div>`;
-cats.forEach(c=>{const cp=ps.filter(p=>p.category_id===c.id);if(!cp.length)return;
+if(!ps.length)h+=`<div class="card empty"><div class="big">📎</div><p>${t("noProofsFiltered")}</p></div>`;
+cats().forEach(c=>{const cp=ps.filter(p=>p.category_id===c.id);if(!cp.length)return;
 h+=`<h3>📁 ${esc(c.name)}</h3>`;
 D.goals.filter(g=>g.track_id===c.id).forEach(g=>{const gp=cp.filter(p=>p.goal_id===g.id);if(!gp.length)return;
 h+=`<h4>🎯 ${esc(g.title)} (${pct(g)}%)</h4>`;
@@ -254,82 +323,126 @@ gp.filter(p=>weekKey(p.created)===wk).map(p=>`<div>${proofMedia(p)}
 <br>+${p.amount||0} ${esc(p.goal_unit||"")} • ⭐ ${p.points||0}
 ${p.percent_after!=null?`<br>${t("reached")} <b>${p.percent_after}%</b>`:""}</div></div>`).join("")+`</div>`;});
 });});
-view.innerHTML=h;}
-function vStats(){const by=D.weekly.byTrack;const entries=Object.entries(by);
-const name=id=>(D.tracks.find(x=>x.id==id)||{}).name||"—";
+$("view").innerHTML=h;}
+function vStats(){const by=D.weekly.byTrack;const entries=Object.entries(by).sort((a,b)=>b[1]-a[1]);
+const name=id=>(cats().find(x=>x.id==id)||{}).name||"—";
 let cells="";const todayD=new Date();
 for(let i=181;i>=0;i--){const d=new Date(todayD);d.setDate(d.getDate()-i);const k=d.toISOString().slice(0,10);
 const n=D.stats.heat[k]||0;cells+=`<i title="${k}: ${n}" style="background:${n?"rgba(13,148,136,"+Math.min(1,.3+n*.25)+")":"var(--border)"}"></i>`;}
-view.innerHTML=`<div class="card"><h3>${t("review")}</h3>
-<p>${t("weekProofs")}: <b>${D.weekly.count}</b></p>
-${entries.length?`<p>${t("best")}: <b>${esc(name(entries.sort((a,b)=>b[1]-a[1])[0][0]))}</b> • ${t("worst")}: <b>${esc(name(entries[entries.length-1][0]))}</b></p>`:""}
+let h=`<div class="card"><h3 style="margin-top:0">${t("review")}</h3>
+<div class="row"><span class="chip">📎 ${t("weekProofs")}: ${D.weekly.count}</span>
+<span class="chip">🔥 ${D.stats.streak} ${t("streak")}</span>
+<span class="chip">⭐ ${D.stats.points} ${t("points")}</span>
+<span class="chip">🏆 ${t("level")} ${D.stats.level}</span></div>
+${entries.length?`<p>${t("best")}: <b>${esc(name(entries[0][0]))}</b> • ${t("worst")}: <b>${esc(name(entries[entries.length-1][0]))}</b></p>`:""}
 <p>${t("badges")}: ${D.stats.badges.map(b=>`<span class="badge">🔥 ${b}</span>`).join("")||"—"}</p></div>
-<div class="card"><h3>${t("heatmap")}</h3><div class="heat">${cells}</div></div>`;}
-function vFocus(){view.innerHTML=`<div class="card"><h3>⏱️ ${t("focus")}</h3>
+<div class="card"><h3 style="margin-top:0">${t("heatmap")}</h3><div class="heat">${cells}</div></div>`;
+if(D.challenges.length){h+=`<h3>🏁 ${t("challenges")}</h3>`+D.challenges.map(c=>{
+const cnt=D.proofs.filter(p=>{const g=D.goals.find(g=>g.id===p.goal_id);
+return g&&g.track_id===c.track_id&&new Date(p.created).toISOString().slice(0,10)>=c.week_start&&p.kind!=="start";}).length;
+const catName=(cats().find(x=>x.id===c.track_id)||{}).name||"";
+return `<div class="card">🏁 ${esc(catName)} — ${esc(c.title)} — ${cnt}/${c.target_count} • +${c.reward}⭐
+<div class="bar" style="margin:10px 0"><i style="width:${Math.min(100,cnt/c.target_count*100)}%"></i></div>
+${cnt>=c.target_count&&!c.claimed?`<button class="small" onclick="claim('challenges',${c.id})">${t("claim")}</button>`:""} ${c.claimed?t("done"):""}</div>`;}).join("");}
+$("view").innerHTML=h;}
+function vMore(){const u=D.user||{};
+$("view").innerHTML=`<div class="card"><h3 style="margin-top:0">👤 ${t("account")}</h3>
+<div><b>${esc(u.name||"")}</b></div><div class="muted">${esc(u.email||"")}</div>
+<div class="row" style="margin-top:12px"><span class="chip">🔥 ${D.stats.streak}</span>
+<span class="chip">⭐ ${D.stats.points}</span><span class="chip">🏆 ${t("level")} ${D.stats.level}</span></div>
+<div style="margin-top:14px"><button class="ghost" onclick="logout()">${t("logout")}</button></div></div>
+<div class="card"><h3 style="margin-top:0">⏱️ ${t("focus")}</h3>
 <select id="fGoal"><option value="">${t("chooseGoal")}</option>${D.goals.map(g=>`<option value="${g.id}">${esc(g.title)}</option>`).join("")}</select>
 <div class="row"><input type="number" id="fMin" value="25" placeholder="${t("minutes")}" class="grow">
 <input type="number" step="any" id="fAmt" placeholder="${t("amount")}" class="grow"></div>
 <div class="timer" id="timer">25:00</div>
 <div class="row"><button class="grow" onclick="startFocus()">${t("focusStart")}</button>
-<button class="grow ghost" onclick="finishFocus()">${t("focusStop")}</button></div></div>`;}
-function startFocus(){const mins=Number(document.getElementById("fMin").value)||25;timerEnd=Date.now()+mins*60000;
-clearInterval(timerInt);timerInt=setInterval(()=>{const left=Math.max(0,timerEnd-Date.now());
-const el=document.getElementById("timer");if(!el){clearInterval(timerInt);return;}
-el.textContent=String(Math.floor(left/60000)).padStart(2,"0")+":"+String(Math.floor(left%60000/1000)).padStart(2,"0");
-if(!left){clearInterval(timerInt);finishFocus();}},500);}
-async function finishFocus(){clearInterval(timerInt);const gid=document.getElementById("fGoal").value;
-if(!gid)return alert(t("chooseGoal"));
-const fd=new FormData();fd.append("goal_id",gid);fd.append("kind","focus");
-fd.append("amount",document.getElementById("fAmt").value||0);
-fd.append("note","Focus session "+(document.getElementById("fMin").value||25)+" min");
-await fetch("/api/proofs",{method:"POST",body:fd});load();}
-function vMore(){view.innerHTML=`<div class="card"><h3>💌 ${t("message")}</h3>
-<textarea id="msgText" placeholder="${t("msgText")}"></textarea>
-<select id="msgDays"><option value="7">${t("week")}</option><option value="30">${t("month")}</option></select>
-<button onclick="addMsg()">${t("send")}</button></div>
-<div class="card"><h3>🎁 ${t("rewards")} (⭐ ${D.stats.points})</h3>
+<button class="grow ghost" onclick="finishFocus()">${t("focusStop")}</button></div></div>
+<div class="card"><h3 style="margin-top:0">🎁 ${t("rewards")} (⭐ ${D.stats.points})</h3>
 ${D.rewards.map(r=>`<div class="row"><span class="grow">${esc(r.title)} — ${r.points}⭐</span>
 ${r.claimed?t("done"):`<button class="small" onclick="claim('rewards',${r.id})">${t("claim")}</button>`}</div>`).join("")}
 <input id="rwT" placeholder="${t("rewardTitle")}"><input type="number" id="rwP" placeholder="${t("rewardPoints")}">
-<button onclick="addReward()">+ ${t("addReward")}</button></div>`;}
-async function addTrack(){const name=trackName.value.trim();
-if(!name){document.getElementById("catErr").textContent=t("errName");return;}
-try{const r=await api("/api/categories","POST",{name,color:trackColor.value});selCat=r.id;load();}
-catch(e){document.getElementById("catErr").textContent=e.message||e.error;}}
-async function addGoal(tr){const err=document.getElementById("gerr-"+tr);err.textContent="";
-const title=document.getElementById("gt-"+tr).value.trim();
-const kind=document.getElementById("gk-"+tr).value;
-const target=document.getElementById("gn-"+tr).value;
-const steps=document.getElementById("gs-"+tr).value.split("\n").map(x=>x.trim()).filter(Boolean);
+<button onclick="addReward()">+ ${t("addReward")}</button></div>
+<div class="card"><h3 style="margin-top:0">💌 ${t("message")}</h3>
+<textarea id="msgText" placeholder="${t("msgText")}"></textarea>
+<select id="msgDays"><option value="7">${t("week")}</option><option value="30">${t("month")}</option></select>
+<button onclick="addMsg()">${t("send")}</button></div>`;}
+function startFocus(){const mins=Number($("fMin").value)||25;const end=Date.now()+mins*60000;
+clearInterval(timerInt);timerInt=setInterval(()=>{const left=Math.max(0,end-Date.now());
+const el=$("timer");if(!el){clearInterval(timerInt);return;}
+el.textContent=String(Math.floor(left/60000)).padStart(2,"0")+":"+String(Math.floor(left%60000/1000)).padStart(2,"0");
+if(!left){clearInterval(timerInt);finishFocus();}},500);}
+async function finishFocus(){clearInterval(timerInt);const gid=$("fGoal").value;
+if(!gid)return alert(t("chooseGoal"));
+const fd=new FormData();fd.append("goal_id",gid);fd.append("kind","focus");
+fd.append("amount",$("fAmt").value||0);
+fd.append("note","Focus session "+($("fMin").value||25)+" min");
+await fetch("/api/proofs",{method:"POST",body:fd});load();}
+function openSheet(){$("sheetRoot").innerHTML=`<div class="sheet" onclick="if(event.target===this)closeSheet()"><div class="box">
+<h3 style="margin-top:0">➕ ${t("quickAdd")}</h3>
+<button class="opt" onclick="sheetCategory()">📁 <span>${t("addCategory")}</span></button>
+<button class="opt" onclick="sheetGoal()">🎯 <span>${t("addGoal")}</span></button>
+<button class="opt" onclick="sheetProgress()">📎 <span>${t("logProgress")}</span></button>
+<button class="ghost" style="width:100%" onclick="closeSheet()">${t("close")}</button></div></div>`;}
+function closeSheet(){$("sheetRoot").innerHTML="";}
+function sheetCategory(){$("sheetRoot").innerHTML=`<div class="sheet" onclick="if(event.target===this)closeSheet()"><div class="box">
+<h3 style="margin-top:0">📁 ${t("addCategory")}</h3>
+<div class="row"><input id="trackName" placeholder="${t("categoryName")}" class="grow">
+<input type="color" id="trackColor" value="#7c3aed" style="width:60px"></div>
+<div class="err" id="catErr"></div>
+<button style="width:100%" onclick="addTrack()">✅ ${t("addCategory")}</button></div></div>`;
+setTimeout(()=>$("trackName").focus(),50);}
+function sheetGoal(){if(!cats().length){alert(t("noCatsYet"));go("cats");return;}
+$("sheetRoot").innerHTML=`<div class="sheet" onclick="if(event.target===this)closeSheet()"><div class="box">
+<h3 style="margin-top:0">🎯 ${t("addGoal")}</h3>
+<label>${t("pickCategory")}</label>
+<select id="sheetCat" onchange="sheetGoalForm()">${cats().map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select>
+<div id="sheetGoalBody"></div></div></div>`;sheetGoalForm();}
+function sheetGoalForm(){const tr=cats().find(c=>c.id==$("sheetCat").value);
+$("sheetGoalBody").innerHTML=addGoalForm(tr);}
+function sheetProgress(){if(!D.goals.length){alert(t("noCatsYet"));closeSheet();return;}
+$("sheetRoot").innerHTML=`<div class="sheet" onclick="if(event.target===this)closeSheet()"><div class="box">
+<h3 style="margin-top:0">📎 ${t("logProgress")}</h3>
+<label>${t("chooseGoal")}</label>
+${D.goals.filter(g=>pct(g)<100).map(goalRow).join("")||D.goals.map(goalRow).join("")}</div></div>`;}
+async function addTrack(){const name=$("trackName").value.trim();
+if(!name){$("catErr").textContent=t("errName");return;}
+try{const r=await api("/api/categories","POST",{name,color:$("trackColor").value});
+closeSheet();await load();openCat(r.id);}
+catch(e){$("catErr").textContent=e.message||e.error;}}
+async function addGoal(tr){const err=$("gerr-"+tr);err.textContent="";
+const title=$("gt-"+tr).value.trim();const kind=$("gk-"+tr).value;
+const target=$("gn-"+tr).value;
+const steps=$("gs-"+tr).value.split("\n").map(x=>x.trim()).filter(Boolean);
 if(!title)return err.textContent=t("errTitle");
 if(kind==="numeric"&&!(parseFloat(target)>0))return err.textContent=t("errTarget");
 if(kind==="steps"&&!steps.length)return err.textContent=t("errSteps");
 try{const r=await api("/api/goals","POST",{category_id:tr,title,kind,target,
-unit:document.getElementById("gu-"+tr).value,steps,deadline:document.getElementById("gd-"+tr).value});
-const sf=document.getElementById("gstart-"+tr).files[0];
+unit:$("gu-"+tr).value,steps,deadline:$("gd-"+tr).value});
+const sf=$("gstart-"+tr).files[0];
 if(sf){const fd=new FormData();fd.append("goal_id",r.id);fd.append("file",sf);fd.append("kind","start");fd.append("amount",0);
 await fetch("/api/proofs",{method:"POST",body:fd});}
-load();}catch(e){err.textContent=e.message||e.error;}}
-async function addSub(g){await api("/api/subgoals","POST",{goal_id:g,title:document.getElementById("sub-"+g).value});load();}
-async function addChallenge(tr){await api("/api/challenges","POST",{track_id:tr,title:document.getElementById("ct-"+tr).value,target_count:document.getElementById("cn-"+tr).value});load();}
-async function addMsg(){await api("/api/messages","POST",{text:msgText.value,days:msgDays.value});alert(t("done"));}
-async function addReward(){await api("/api/rewards","POST",{title:rwT.value,points:rwP.value});load();}
+closeSheet();await load();openGoal(r.id);}catch(e){err.textContent=e.message||e.error;}}
+async function addSub(g){await api("/api/subgoals","POST",{goal_id:g,title:$("sub-"+g).value});load();}
+async function addChallenge(tr){await api("/api/challenges","POST",{track_id:tr,title:$("ct-"+tr).value,target_count:$("cn-"+tr).value});load();}
+async function addMsg(){await api("/api/messages","POST",{text:$("msgText").value,days:$("msgDays").value});alert(t("done"));}
+async function addReward(){await api("/api/rewards","POST",{title:$("rwT").value,points:$("rwP").value});load();}
 async function claim(kind,id){try{await api(`/api/${kind}/${id}/claim`,"POST");load();}catch(e){alert(e.error);}}
-async function del(kind,id){if(confirm(t("del")+"?")){await api(`/api/${kind}/${id}`,"DELETE");if(kind==="categories")selCat=null;load();}}
-async function uploadProof(g,confirmDup){const f=document.getElementById("file-"+g).files[0];
-const err=document.getElementById("perr-"+g);
+async function del(kind,id){if(confirm(t("del")+"?")){await api(`/api/${kind}/${id}`,"DELETE");
+if(kind==="categories"){selCat=null;selGoal=null;}if(kind==="goals")selGoal=null;load();}}
+async function uploadProof(g,confirmDup){const f=$("file-"+g).files[0];const err=$("perr-"+g);
 if(!f){err.textContent=t("errFile");return;}
-const amt=parseFloat(document.getElementById("amt-"+g).value);
+const amt=parseFloat($("amt-"+g).value);
 if(!isFinite(amt)||amt<0){err.textContent=t("errAmount");return;}
 const fd=new FormData();fd.append("goal_id",g);fd.append("file",f);
-fd.append("amount",amt);fd.append("mode",document.getElementById("mode-"+g).value);
-fd.append("note",document.getElementById("note-"+g).value||"");
+fd.append("amount",amt);fd.append("mode",$("mode-"+g).value);
+fd.append("note",$("note-"+g).value||"");
 if(confirmDup)fd.append("confirm","1");
 const r=await fetch("/api/proofs",{method:"POST",body:fd});const j=await r.json();
 if(r.status===409&&j.error==="duplicate_proof"){if(confirm(t("dup")))return uploadProof(g,true);return;}
 if(!r.ok){err.textContent=j.message||j.error;return;}
 alert(`${t("done")} ${j.percentBefore}% ← ${j.percentAfter}%`);load();}
-async function completeSub(g,sub,confirmDup){const f=document.getElementById("subfile-"+sub).files[0];
+async function completeSub(g,sub,confirmDup){const f=$("subfile-"+sub).files[0];
 if(!f)return alert(t("errFile"));
 const fd=new FormData();fd.append("goal_id",g);fd.append("subgoal_id",sub);fd.append("file",f);fd.append("amount",0);
 if(confirmDup)fd.append("confirm","1");
@@ -337,8 +450,9 @@ const r=await fetch("/api/proofs",{method:"POST",body:fd});const j=await r.json(
 if(r.status===409&&j.error==="duplicate_proof"){if(confirm(t("dup")))return completeSub(g,sub,true);return;}
 if(!r.ok)return alert(j.message||j.error);
 alert(`${t("done")} ${j.percentBefore}% ← ${j.percentAfter}%`);load();}
-async function uploadStart(g){const f=document.getElementById("start-"+g).files[0];if(!f)return;
+async function uploadStart(g){const f=$("start-"+g).files[0];if(!f)return;
 const fd=new FormData();fd.append("goal_id",g);fd.append("file",f);fd.append("kind","start");fd.append("amount",0);
 await fetch("/api/proofs",{method:"POST",body:fd});load();}
 applyLang();load();
-</script></body></html>
+</script>
+</body></html>
